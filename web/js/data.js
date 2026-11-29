@@ -32,7 +32,7 @@ window.DIVADLO_G = {
     online: "už čoskoro", // odkaz "https://..." na online predaj MsKS, alebo krátky text
     pokladna: "Predaj a predpredaj vstupeniek je zabezpečený v pokladni MsKS minimálne hodinu pred každým podujatím",
     adresaPokladne: "MsKS Trebišov, M. R. Štefánika 53, 075 25 Trebišov",
-    telefon: ""          // telefón do pokladne
+    telefon: "+421 903 645 827"   // telefón do pokladne
   },
 
   /* Názvy inscenácií pre program (meniť len pri novej inscenácii) */

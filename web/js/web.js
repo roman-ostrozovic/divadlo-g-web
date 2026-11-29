@@ -91,6 +91,7 @@
     var v = V[el.getAttribute("data-tix-field")];
     if (v) {
       if (/^https?:/.test(v)) el.innerHTML = '<a href="' + esc(v) + '" target="_blank" rel="noopener">' + esc(v.replace(/^https?:\/\//, "")) + "</a>";
+      else if (/^\+?[\d ]{9,}$/.test(v)) el.innerHTML = '<a href="tel:' + v.replace(/ /g, "") + '">' + esc(v) + "</a>";
       else el.textContent = v;
     }
   });
