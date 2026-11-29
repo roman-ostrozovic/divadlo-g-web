@@ -237,6 +237,7 @@ def page(fname, title, desc, body, current=None, root=""):
     menu = "".join(
         f'<li><a href="{root}{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     prog_cur = ' aria-current="page"' if current == "program.html" else ""
+    old_web = ' · <a href="https://sites.google.com/view/divadlog" target="_blank" rel="noopener">Pôvodný web</a>' if fname == "index.html" else ""
     full_title = "Divadlo G Trebišov" if title is None else f"{title} | Divadlo G Trebišov"
     html = f"""<!doctype html>
 <html lang="sk" data-root="{root}">
@@ -294,7 +295,7 @@ def page(fname, title, desc, body, current=None, root=""):
       <h2>SLEDUJTE NÁS</h2>
       <ul><li><a href="https://www.facebook.com/divadlog" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@OZDivadloGTrebisov" target="_blank" rel="noopener">YouTube</a></li></ul>
     </div>
-    <div class="base"><span>© <span id="rok">2026</span> Divadlo G Trebišov o. z. · IČO 51977745</span><span>S podporou Mesta Trebišov · domovská scéna MsKS Trebišov</span></div>
+    <div class="base"><span>© <span id="rok">2026</span> Divadlo G Trebišov o. z. · IČO 51977745</span><span>S podporou Mesta Trebišov · domovská scéna MsKS Trebišov{old_web}</span></div>
   </div>
 </footer>
 <script src="{root}js/data.js"></script>

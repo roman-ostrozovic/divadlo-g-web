@@ -250,6 +250,7 @@ p{margin:0}
 .site-foot a{color:var(--bg);text-decoration:none}
 .site-foot a:hover{text-decoration:underline;color:#fff}
 .site-foot .base{grid-column:1/-1;border-top:1px solid #3A3331;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#B5A99D;font-size:14px}
+.site-foot .base a{color:inherit;text-decoration:underline;text-decoration-color:#5A504C;text-underline-offset:3px}
 
 /* responzivita */
 @media (max-width:1020px){
