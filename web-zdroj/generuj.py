@@ -719,8 +719,8 @@ kontakt = f"""
   <div class="wrap stack" style="gap:32px">
     <h2>Podporte Divadlo G</h2>
     <div class="support">
-      <div><span class="big">2 %</span><strong style="font-size:20px">z dane</strong><span>Venujte nám 2 % zo zaplatenej dane. {TODO('overiť registráciu v zozname prijímateľov a pridať tlačivo')}</span></div>
-      <div><span class="big">Partner</span><strong style="font-size:20px">pre firmy</strong><span>Logo na plagátoch a webe, predstavenie pre zamestnancov. {TODO('podmienky partnerstva')}</span></div>
+      <div><span class="big">2 %</span><strong style="font-size:20px">z dane</strong><span>Venujte nám 2 % zo zaplatenej dane.<!-- TODO: overiť registráciu v zozname prijímateľov 2 % a pridať tlačivo (pozri TODO.md) --></span></div>
+      <div><span class="big">Partner</span><strong style="font-size:20px">pre firmy</strong><span>Logo na plagátoch a webe, predstavenie pre zamestnancov.<!-- TODO: doplniť podmienky partnerstva (pozri TODO.md) --></span></div>
       <div><span class="big">Pozvite nás</span><strong style="font-size:20px">na zájazd</strong><span>Radi zahráme aj vo vašom meste, kultúrnom dome či škole. Napíšte nám.</span></div>
     </div>
     <p style="font-weight:800">Ďakujeme Mestu Trebišov za dlhodobú podporu.</p>

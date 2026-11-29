@@ -15,7 +15,7 @@ Všetky chýbajúce údaje sú na webe označené žltou značkou **doplniť**:
 - odkaz na online predaj MsKS, adresa a otváracie hodiny pokladne, telefón
 - plagát V záveji, fotky z inscenácií (originály vo vysokom rozlíšení). Portréty členov sú v `img/clenovia/` (súbor sa volá podľa mena bez diakritiky)
 - finálne logo (teraz je zástupné `img/logo.svg`, stačí súbor nahradiť)
-- 2 % z dane: overiť registráciu a pridať tlačivo, podmienky partnerstva
+- 2 % z dane a podmienky partnerstva: na webe skryté, úlohy sú v TODO.md
 - anotácie Občana, Hrobky, Na správnej adrese a archívu sú skrátené, plné znenie dodá súbor
 
 ## Štruktúra
