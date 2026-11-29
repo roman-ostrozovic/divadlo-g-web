@@ -89,6 +89,7 @@ p{margin:0}
 /* zástupné miesta – pred spustením doplniť */
 .todo{background:#FFF3C4;color:#5A4300;border:1.5px dashed #C99A00;border-radius:6px;padding:1px 7px;font-size:.92em;font-weight:700;white-space:normal}
 .dark .todo,.redband .todo{background:#FFF3C4;color:#5A4300}
+.hist-foto{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius);display:block}
 .ph{background:var(--sand);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
 
 /* úvod – hero */

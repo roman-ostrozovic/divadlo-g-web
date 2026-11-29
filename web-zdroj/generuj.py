@@ -642,7 +642,7 @@ hist = f"""
   <div class="wrap troupe" style="align-items:end">
     <div class="stack"><h1>Od roku 1959</h1>
     <p class="lead">Divadlo G vzniklo na Gymnáziu v Trebišove, odtiaľ aj „G“. Zakladateľ PhDr. Július Galgan ho viedol 57 rokov. Dnes súbor vedie Martina Lörincová a kostýmy, scénu aj rekvizity si stále robíme sami.</p></div>
-    <div class="ph" style="aspect-ratio:4/3">{TODO('archívna fotka, napr. J. Galgan alebo prvé predstavenie')}</div>
+    <img class="hist-foto" src="img/historia/subor-01.jpg" srcset="img/historia/subor-01-maly.jpg 800w, img/historia/subor-01.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1066" alt="Členovia Divadla G na javisku, veselá skupinová fotka">
   </div>
 </section>
 <section class="band dark">
