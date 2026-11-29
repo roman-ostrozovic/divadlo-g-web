@@ -1,0 +1,25 @@
+name: Kontrola webu
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+jobs:
+  generator:
+    name: Stránky zodpovedajú generátoru
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pregenerovať stránky
+        run: python3 web-zdroj/generuj.py web
+      - name: Porovnať s repozitárom
+        run: |
+          if ! git diff --quiet -- web; then
+            echo "::error::HTML vo web/ nezodpovedá generátoru. Spustite 'python3 web-zdroj/generuj.py' a zmeny commitnite."
+            git diff --stat -- web
+            exit 1
+          fi
