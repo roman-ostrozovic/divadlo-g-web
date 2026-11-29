@@ -29,7 +29,7 @@ TONES = [("#BF3418", "#FFFFFF"), ("#2F5D50", "#F4EEE6"), ("#E3B23C", "#1A1615"),
 
 PLAYS = [
   dict(id="v-zaveji", file="v-zaveji.html", title="V záveji", author="Peter Quilter", director="Tomáš Kříž",
-       genre="Konverzačná komédia pre dvoch hercov", premiere="27. 12. 2026", year="2026", length="75 min",
+       genre="Konverzačná komédia pre dvoch hercov", premiere="27. 12. 2026", year="2026", length="80 min",
        color="#1F3A5F", fg="#FFFFFF", art="zaveji", status="pripravujeme", draft=True,
        extra=[("Preklad", "Tomáš Kříž"), ("Scéna", "Tomáš Kříž, Peter Girman")],
        lead="Vonku zúri fujavica a vychádzať z domu je zakázané. Napriek tomu niekto vytrvalo búcha na dvere samotárskeho starého mládenca Patricka.",
@@ -381,8 +381,8 @@ home = f"""
     <div>
       <p class="kicker">Nová inscenácia · premiéra 27. 12. 2026</p>
       <h1>V záveji</h1>
-      <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patricka: excentrická susedka Judith si prišla požičať vajcia. A snehová búrka ich oboch uväzní vnútri.</p>
-      <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">75 min</span><span class="pill">vstupné 8 €</span></div>
+      <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patricka: excentrická susedka Judith si prišla požičať ... Snehová búrka začína opäť naberať na obrátkach ...</p>
+      <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">80 min</span><span class="pill">vstupné 8 €</span></div>
       <div class="actions"><a class="btn" href="program.html">Termíny a vstupenky</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
     </div>
     <div class="hero-art">{art('zaveji', True)}<span class="badge">Hrajú Roman Ostrožovič a Lenka Janoková</span>{STAMP.replace('class="stamp"', 'class="stamp big"')}</div>

@@ -21,7 +21,7 @@
   var V = D.vstupenky || {};
   function tixHref(p) {
     if (p && p.vstupenky) return p.vstupenky;
-    if (V.online) return V.online;
+    if (/^https?:/.test(V.online || "")) return V.online;
     return ROOT + "kontakt.html#vstupenky";
   }
   function playName(id) { var i = (D.inscenacie || {})[id]; return i ? i.nazov : id; }
