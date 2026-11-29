@@ -233,11 +233,14 @@ def _art(kind, big):
 # ---------------- spoločná kostra ----------------
 NAV = [("repertoar.html", "Repertoár"), ("subor.html", "Súbor"), ("historia.html", "História a ocenenia"), ("kontakt.html", "Kontakt")]
 
+FOOTER_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paticka.html")
+FOOTER = re.sub(r"\A\s*<!--.*?-->\s*", "", open(FOOTER_FILE, encoding="utf-8").read(), flags=re.S).strip()
+
 def page(fname, title, desc, body, current=None, root=""):
+    footer = FOOTER.replace("{root}", root)
     menu = "".join(
         f'<li><a href="{root}{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     prog_cur = ' aria-current="page"' if current == "program.html" else ""
-    old_web = ' · <a href="https://sites.google.com/view/divadlog" target="_blank" rel="noopener">Pôvodný web</a>' if fname == "index.html" else ""
     robots = '<meta name="robots" content="noindex">\n' if any(fname == "inscenacie/" + q["file"] for q in PLAYS if q.get("draft")) else ""
     full_title = "Divadlo G Trebišov" if title is None else f"{title} | Divadlo G Trebišov"
     html = f"""<!doctype html>
@@ -277,28 +280,7 @@ def page(fname, title, desc, body, current=None, root=""):
 <main id="obsah">
 {body}
 </main>
-<footer class="site-foot band tight">
-  <div class="wrap">
-    <div>
-      <b class="n">DIVADLO G TREBIŠOV o. z.</b>
-      <p>Najstaršia ochotnícka scéna na Slovensku hrá v Trebišove od roku 1959.</p>
-      <p style="margin-top:10px">Kapušanská 1882/37, 075 01 Trebišov</p>
-    </div>
-    <div>
-      <h2>WEB</h2>
-      <ul><li><a href="{root}program.html">Program a vstupenky</a></li><li><a href="{root}repertoar.html">Repertoár a archív</a></li><li><a href="{root}subor.html">Súbor</a></li><li><a href="{root}historia.html">História a ocenenia</a></li></ul>
-    </div>
-    <div>
-      <h2>KONTAKT</h2>
-      <ul><li><a href="mailto:divadlogtv@gmail.com">divadlogtv@gmail.com</a></li><li><a href="tel:+421903882911">+421 903 882 911</a></li><li><a href="{root}kontakt.html#vstupenky">Vstupenky v MsKS</a></li><li><a href="{root}kontakt.html#podpora">Podporte nás</a></li></ul>
-    </div>
-    <div>
-      <h2>SLEDUJTE NÁS</h2>
-      <ul><li><a href="https://www.facebook.com/divadlog" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@OZDivadloGTrebisov" target="_blank" rel="noopener">YouTube</a></li></ul>
-    </div>
-    <div class="base"><span>© <span id="rok">2026</span> Divadlo G Trebišov o. z. · IČO 51977745</span><span>S podporou Mesta Trebišov · domovská scéna MsKS Trebišov{old_web}</span></div>
-  </div>
-</footer>
+{footer}
 <script src="{root}js/data.js"></script>
 <script src="{root}js/web.js"></script>
 </body>

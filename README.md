@@ -34,6 +34,8 @@ python3 web-zdroj/generuj.py
 
 Výstup sa zapíše do `web/`. Bez parametra generátor píše do `web/` vedľa seba, inú cestu možno zadať ako prvý parameter.
 
+Pätička (spodná časť všetkých stránok) je samostatne v `web-zdroj/paticka.html`. Stačí ju upraviť tam a pregenerovať, generátor ju vloží do každej stránky.
+
 Výnimky, ktoré sa upravujú priamo: `web/js/data.js` (termíny a vstupenky), `web/css/styl.css`, `web/js/web.js` a obrázky v `web/img/`.
 
 Pri každom pull requeste beží v GitHube kontrola **Kontrola webu**, ktorá overí, že HTML vo `web/` zodpovedá generátoru (nikto nezabudol pregenerovať, alebo neupravil HTML ručne).
