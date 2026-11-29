@@ -290,7 +290,7 @@ def page(fname, title, desc, body, current=None, root=""):
     </div>
     <div>
       <h2>KONTAKT</h2>
-      <ul><li><a href="mailto:divadlogtv@gmail.com">divadlogtv@gmail.com</a></li><li><a href="{root}kontakt.html#vstupenky">Vstupenky v MsKS</a></li><li><a href="{root}kontakt.html#podpora">Podporte nás</a></li></ul>
+      <ul><li><a href="mailto:divadlogtv@gmail.com">divadlogtv@gmail.com</a></li><li><a href="tel:+421903882911">+421 903 882 911</a></li><li><a href="{root}kontakt.html#vstupenky">Vstupenky v MsKS</a></li><li><a href="{root}kontakt.html#podpora">Podporte nás</a></li></ul>
     </div>
     <div>
       <h2>SLEDUJTE NÁS</h2>
@@ -696,7 +696,7 @@ kontakt = f"""
         <strong style="font-size:21px">Divadlo G Trebišov o. z.</strong>
         <span>Kapušanská 1882/37, 075 01 Trebišov</span>
         <a href="mailto:divadlogtv@gmail.com" style="font-weight:800">divadlogtv@gmail.com</a>
-        <span>Telefón: {TODO('telefón')}</span>
+        <span>Telefón: <a href="tel:+421903882911">+421 903 882 911</a></span>
       </div>
       <p class="muted">Štatutárka: Martina Lörincová · IČO 51977745 · DIČ 2121672410</p>
       <div class="actions"><a class="btn ghost sm" href="https://www.facebook.com/divadlog" target="_blank" rel="noopener">Facebook</a><a class="btn ghost sm" href="https://www.youtube.com/@OZDivadloGTrebisov" target="_blank" rel="noopener">YouTube</a></div>

@@ -13,7 +13,6 @@ V tom istom súbore sa vyplní odkaz na online predaj MsKS a otváracie hodiny p
 Všetky chýbajúce údaje sú na webe označené žltou značkou **doplniť**:
 
 - odkaz na online predaj MsKS, adresa a otváracie hodiny pokladne, telefón
-- telefón divadla
 - plagát V záveji, fotky z inscenácií (originály vo vysokom rozlíšení). Portréty členov sú v `img/clenovia/` (súbor sa volá podľa mena bez diakritiky)
 - finálne logo (teraz je zástupné `img/logo.svg`, stačí súbor nahradiť)
 - 2 % z dane: overiť registráciu a pridať tlačivo, podmienky partnerstva
