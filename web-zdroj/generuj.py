@@ -30,7 +30,7 @@ TONES = [("#BF3418", "#FFFFFF"), ("#2F5D50", "#F4EEE6"), ("#E3B23C", "#1A1615"),
 PLAYS = [
   dict(id="v-zaveji", file="v-zaveji.html", title="V záveji", author="Peter Quilter", director="Tomáš Kříž",
        genre="Konverzačná komédia pre dvoch hercov", premiere="27. 12. 2026", year="2026", length="75 min",
-       color="#1F3A5F", fg="#FFFFFF", art="zaveji", status="pripravujeme",
+       color="#1F3A5F", fg="#FFFFFF", art="zaveji", status="pripravujeme", draft=True,
        extra=[("Preklad", "Tomáš Kříž"), ("Scéna", "Tomáš Kříž, Peter Girman")],
        lead="Vonku zúri fujavica a vychádzať z domu je zakázané. Napriek tomu niekto vytrvalo búcha na dvere samotárskeho starého mládenca Patricka.",
        text=["Je to jeho excentrická a nespútaná susedka Judith, ktorá si súrne potrebuje požičať pár vajec. V jeho dome sa okamžite správa ako doma, a keďže ich snehová búrka oboch uväzní vnútri, dvaja úplne odlišní ľudia sú nútení stráviť spolu deň a noc plnú dlhých rozhovorov, pitia, tanca a nečakaných situácií.",
@@ -238,6 +238,7 @@ def page(fname, title, desc, body, current=None, root=""):
         f'<li><a href="{root}{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     prog_cur = ' aria-current="page"' if current == "program.html" else ""
     old_web = ' · <a href="https://sites.google.com/view/divadlog" target="_blank" rel="noopener">Pôvodný web</a>' if fname == "index.html" else ""
+    robots = '<meta name="robots" content="noindex">\n' if any(fname == "inscenacie/" + q["file"] for q in PLAYS if q.get("draft")) else ""
     full_title = "Divadlo G Trebišov" if title is None else f"{title} | Divadlo G Trebišov"
     html = f"""<!doctype html>
 <html lang="sk" data-root="{root}">
@@ -246,7 +247,7 @@ def page(fname, title, desc, body, current=None, root=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{full_title}">
+{robots}<meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#BF3418">
@@ -321,6 +322,8 @@ def person_link(name, root):
 def poster_file(p):
     return os.path.exists(os.path.join(OUT, "img/plagaty", p["id"] + ".jpg"))
 
+STAMP = '<span class="stamp" aria-hidden="true">Pripravujeme</span>'
+
 def poster_card(p, root, kicker=None):
     if kicker: k = kicker
     elif p["status"] == "pripravujeme": k = f"Premiéra {p['premiere']}"
@@ -331,12 +334,18 @@ def poster_card(p, root, kicker=None):
         inner = f'<div class="poster has-img"><img src="{root}img/plagaty/{p["id"]}-maly.jpg" alt="Plagát: {p["title"]}" loading="lazy"></div>'
     else:
         inner = f'<div class="poster" style="background:{p["color"]};color:{p["fg"]}">{art(p["art"] if p["art"] != "archiv" else "archiv:" + p["color"])}<span class="pk">{k}</span><span class="pt">{title}</span></div>'
-    return f"""<a class="card" href="{root}inscenacie/{p['file']}">
+    if p.get("draft"):
+        # návrh: karta nie je odkaz a plagát má pečiatku PRIPRAVUJEME
+        inner = inner[:-len("</div>")] + STAMP + "</div>"
+        open_tag, close_tag = '<div class="card is-draft">', "</div>"
+    else:
+        open_tag, close_tag = f'<a class="card" href="{root}inscenacie/{p["file"]}">', "</a>"
+    return f"""{open_tag}
       {inner}
       <h3>{p['title']}</h3>
       <p>{p['author']} · réžia {p['director']}</p>
       <p class="next" data-next="{p['id']}" hidden></p>
-    </a>"""
+    {close_tag}"""
 
 def photo(n, root=""):
     f = os.path.join(OUT, "img/clenovia", slug(n) + ".jpg")
@@ -374,9 +383,9 @@ home = f"""
       <h1>V záveji</h1>
       <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patricka: excentrická susedka Judith si prišla požičať vajcia. A snehová búrka ich oboch uväzní vnútri.</p>
       <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">75 min</span><span class="pill">vstupné 8 €</span></div>
-      <div class="actions"><a class="btn" href="program.html">Termíny a vstupenky</a><a class="btn ghost" href="inscenacie/v-zaveji.html">O inscenácii</a></div>
+      <div class="actions"><a class="btn" href="program.html">Termíny a vstupenky</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
     </div>
-    <div class="hero-art">{art('zaveji', True)}<span class="badge">Hrajú Roman Ostrožovič a Lenka Janoková</span></div>
+    <div class="hero-art">{art('zaveji', True)}<span class="badge">Hrajú Roman Ostrožovič a Lenka Janoková</span>{STAMP.replace('class="stamp"', 'class="stamp big"')}</div>
   </div>
 </section>
 
@@ -410,7 +419,7 @@ home = f"""
   <div class="wrap">
     <div class="row-head"><h2>Novinky</h2></div>
     <div class="news">
-      <article><p class="when">November 2026</p><h3>Pripravujeme novú hru V záveji</h3><p>Komorná komédia pre dvoch hercov. Patricka hrá Roman Ostrožovič, Judith Lenka Janoková. Premiéra je 27. decembra, repríza 3. januára.</p><a href="inscenacie/v-zaveji.html" style="font-weight:800">Viac o inscenácii →</a></article>
+      <article><p class="when">November 2026</p><h3>Pripravujeme novú hru V záveji</h3><p>Komorná komédia pre dvoch hercov. Patricka hrá Roman Ostrožovič, Judith Lenka Janoková. Premiéra je 27. decembra, repríza 3. januára.</p></article>
       <article><p class="when">Jún 2026 · Liptovský Mikuláš</p><h3>Strieborné pásmo a cena za dramaturgiu</h3><p>Na 51. Belopotockého Mikulášovi sme boli medzi 13 najlepšími súbormi. Občan prvotriednej kvality získal strieborné pásmo a cenu za občiansky angažovanú dramaturgiu.</p><a href="historia.html" style="font-weight:800">Všetky ocenenia →</a></article>
       <article><p class="when">Apríl 2026 · Trebišov</p><h3>Zlaté pásmo z Divadelného Trebišova</h3><p>Na XXVIII. Divadelnom Trebišove sme získali zlaté pásmo s priamym postupom. Jakub Pilát dostal cenu za herecký výkon.</p><a href="inscenacie/obcan-prvotriednej-kvality.html" style="font-weight:800">O inscenácii →</a></article>
     </div>
@@ -558,10 +567,10 @@ roles = {m[0]: [] for m in MEMBERS}
 for p in PLAYS:
     for r, n in p["cast"]:
         for nn in n.replace(" a.h.", "").split(", "):
-            if nn in roles: roles[nn].append([r, p["title"], "inscenacie/" + p["file"]])
+            if nn in roles: roles[nn].append([r, p["title"], "" if p.get("draft") else "inscenacie/" + p["file"]])
     for k, v in [("réžia", p["director"])] + p["extra"]:
         for nn in v.split(", "):
-            if nn in roles: roles[nn].append([k.lower(), p["title"], "inscenacie/" + p["file"]])
+            if nn in roles: roles[nn].append([k.lower(), p["title"], "" if p.get("draft") else "inscenacie/" + p["file"]])
 for (y, t, a, r, prem, ln, ann, cast) in ARCHIVE:
     for role, n in cast:
         for nn in n.replace(" a.h.", "").split(", "):
@@ -616,7 +625,7 @@ function show(i) {{
   const box = $('p-parts'); box.innerHTML = '';
   if (!m.p.length) {{ const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'Roly doplníme z obsadení.'; box.appendChild(p); }}
   m.p.forEach(x => {{
-    const a = document.createElement('a'); a.className = 'part'; a.href = x[2];
+    const a = document.createElement(x[2] ? 'a' : 'div'); a.className = 'part'; if (x[2]) a.href = x[2];
     const s = document.createElement('strong'); s.textContent = x[0];
     const t = document.createElement('span'); t.textContent = x[1];
     a.append(s, t); box.appendChild(a);

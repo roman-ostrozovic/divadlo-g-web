@@ -37,7 +37,7 @@ window.DIVADLO_G = {
 
   /* Názvy inscenácií pre program (meniť len pri novej inscenácii) */
   inscenacie: {
-    "v-zaveji": { nazov: "V záveji", stranka: "inscenacie/v-zaveji.html" },
+    "v-zaveji": { nazov: "V záveji", stranka: "" },   // stránka je zatiaľ návrh, preto bez odkazu
     "obcan":    { nazov: "Občan prvotriednej kvality", stranka: "inscenacie/obcan-prvotriednej-kvality.html" },
     "hrobka":   { nazov: "Hrobka s výhľadom", stranka: "inscenacie/hrobka-s-vyhladom.html" },
     "adresa":   { nazov: "Na správnej adrese", stranka: "inscenacie/na-spravnej-adrese.html" }

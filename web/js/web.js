@@ -25,7 +25,7 @@
     return ROOT + "kontakt.html#vstupenky";
   }
   function playName(id) { var i = (D.inscenacie || {})[id]; return i ? i.nazov : id; }
-  function playHref(id) { var i = (D.inscenacie || {})[id]; return i ? ROOT + i.stranka : "#"; }
+  function playHref(id) { var i = (D.inscenacie || {})[id]; return i && i.stranka ? ROOT + i.stranka : ""; }
   function ext(h) { return /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""; }
 
   function rowHTML(p) {
@@ -36,7 +36,7 @@
     var h = tixHref(p);
     return '<li class="show"><div class="date">' + d.getDate() + "." + (d.getMonth() + 1) + "." +
       "<small>" + DN[d.getDay()] + " · " + esc(p.cas || "") + "</small></div>" +
-      '<div><h3><a href="' + playHref(p.inscenacia) + '">' + esc(playName(p.inscenacia)) + "</a>" + tag + "</h3>" +
+      '<div><h3>' + (playHref(p.inscenacia) ? '<a href="' + playHref(p.inscenacia) + '">' + esc(playName(p.inscenacia)) + "</a>" : esc(playName(p.inscenacia))) + tag + "</h3>" +
       '<p class="meta">' + meta + "</p></div>" +
       '<a class="btn sm" href="' + esc(h) + '"' + ext(h) + ">Vstupenky</a></li>";
   }
