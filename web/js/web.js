@@ -21,11 +21,11 @@
   var V = D.vstupenky || {};
   function tixHref(p) {
     if (p && p.vstupenky) return p.vstupenky;
-    if (V.online) return V.online;
+    if (/^https?:/.test(V.online || "")) return V.online;
     return ROOT + "kontakt.html#vstupenky";
   }
   function playName(id) { var i = (D.inscenacie || {})[id]; return i ? i.nazov : id; }
-  function playHref(id) { var i = (D.inscenacie || {})[id]; return i ? ROOT + i.stranka : "#"; }
+  function playHref(id) { var i = (D.inscenacie || {})[id]; return i && i.stranka ? ROOT + i.stranka : ""; }
   function ext(h) { return /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""; }
 
   function rowHTML(p) {
@@ -36,7 +36,7 @@
     var h = tixHref(p);
     return '<li class="show"><div class="date">' + d.getDate() + "." + (d.getMonth() + 1) + "." +
       "<small>" + DN[d.getDay()] + " · " + esc(p.cas || "") + "</small></div>" +
-      '<div><h3><a href="' + playHref(p.inscenacia) + '">' + esc(playName(p.inscenacia)) + "</a>" + tag + "</h3>" +
+      '<div><h3>' + (playHref(p.inscenacia) ? '<a href="' + playHref(p.inscenacia) + '">' + esc(playName(p.inscenacia)) + "</a>" : esc(playName(p.inscenacia))) + tag + "</h3>" +
       '<p class="meta">' + meta + "</p></div>" +
       '<a class="btn sm" href="' + esc(h) + '"' + ext(h) + ">Vstupenky</a></li>";
   }
@@ -91,6 +91,7 @@
     var v = V[el.getAttribute("data-tix-field")];
     if (v) {
       if (/^https?:/.test(v)) el.innerHTML = '<a href="' + esc(v) + '" target="_blank" rel="noopener">' + esc(v.replace(/^https?:\/\//, "")) + "</a>";
+      else if (/^\+?[\d ]{9,}$/.test(v)) el.innerHTML = '<a href="tel:' + v.replace(/ /g, "") + '">' + esc(v) + "</a>";
       else el.textContent = v;
     }
   });

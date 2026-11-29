@@ -324,3 +324,11 @@ a.sh:hover{color:var(--red-t);text-decoration:underline}
 .poster.has-img img{width:100%;height:100%;object-fit:contain;display:block}
 .play-poster{display:block;border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:0 20px 40px -28px rgba(26,22,21,.5)}
 .play-poster img{width:100%;height:auto;display:block}
+
+/* návrh inscenácie: karta bez odkazu a pečiatka PRIPRAVUJEME */
+.card.is-draft{cursor:default}
+.card.is-draft:hover .poster{transform:none;box-shadow:none}
+.stamp{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) rotate(-28deg);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;font-size:9.5cqw;line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BF3418;background:rgba(247,244,239,.9);border:3px solid currentColor;box-shadow:0 0 0 3px rgba(247,244,239,.9),0 0 0 5px #BF3418;padding:.22em .7em .18em;pointer-events:none}
+.stamp.big{font-size:40px;font-size:9cqw;border-width:4px}
+.card.is-draft .poster,.hero-art{container-type:inline-size}
+.btn.is-disabled{opacity:.4;cursor:not-allowed;pointer-events:none}

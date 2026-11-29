@@ -29,15 +29,15 @@ window.DIVADLO_G = {
   /* Predaj vstupeniek – MsKS Trebišov.
      Kým sú polia prázdne, web ukazuje žltú značku "doplniť". */
   vstupenky: {
-    online: "",          // napr. "https://..." – odkaz na online predaj MsKS
-    pokladna: "",        // napr. "Po – Pi 9:00 – 17:00, hodinu pred predstavením"
-    adresaPokladne: "",  // adresa pokladne MsKS
-    telefon: ""          // telefón do pokladne
+    online: "už čoskoro", // odkaz "https://..." na online predaj MsKS, alebo krátky text
+    pokladna: "Predaj a predpredaj vstupeniek je zabezpečený v pokladni MsKS minimálne hodinu pred každým podujatím",
+    adresaPokladne: "MsKS Trebišov, M. R. Štefánika 53, 075 25 Trebišov",
+    telefon: "+421 903 645 827"   // telefón do pokladne
   },
 
   /* Názvy inscenácií pre program (meniť len pri novej inscenácii) */
   inscenacie: {
-    "v-zaveji": { nazov: "V záveji", stranka: "inscenacie/v-zaveji.html" },
+    "v-zaveji": { nazov: "V záveji", stranka: "" },   // stránka je zatiaľ návrh, preto bez odkazu
     "obcan":    { nazov: "Občan prvotriednej kvality", stranka: "inscenacie/obcan-prvotriednej-kvality.html" },
     "hrobka":   { nazov: "Hrobka s výhľadom", stranka: "inscenacie/hrobka-s-vyhladom.html" },
     "adresa":   { nazov: "Na správnej adrese", stranka: "inscenacie/na-spravnej-adrese.html" }
