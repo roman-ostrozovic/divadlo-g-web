@@ -15,10 +15,10 @@
 window.DIVADLO_G = {
 
   predstavenia: [
-    { datum: "2026-12-27", cas: "17:00", inscenacia: "v-zaveji", typ: "premiéra",
+    { datum: "2026-12-27", cas: "16:00", inscenacia: "v-zaveji", typ: "premiéra",
       miesto: "Divadelná sála MsKS Trebišov", cena: "8 €", vstupenky: "" },
 
-    { datum: "2027-01-03", cas: "17:00", inscenacia: "v-zaveji", typ: "repríza",
+    { datum: "2027-01-03", cas: "16:00", inscenacia: "v-zaveji", typ: "repríza",
       miesto: "Divadelná sála MsKS Trebišov", cena: "8 €", vstupenky: "" },
 
     // Vzor ďalšieho termínu (odstráňte // na začiatku riadku):
