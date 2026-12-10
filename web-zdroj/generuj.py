@@ -317,8 +317,9 @@ def poster_card(p, root, kicker=None):
     else:
         inner = f'<div class="poster" style="background:{p["color"]};color:{p["fg"]}">{art(p["art"] if p["art"] != "archiv" else "archiv:" + p["color"])}<span class="pk">{k}</span><span class="pt">{title}</span></div>'
     if p.get("draft"):
-        # návrh: karta nie je odkaz a plagát má pečiatku PRIPRAVUJEME
-        inner = inner[:-len("</div>")] + STAMP + "</div>"
+        # návrh: karta nie je odkaz; kým chýba skutočný plagát, kreslený má pečiatku PRIPRAVUJEME
+        if not poster_file(p):
+            inner = inner[:-len("</div>")] + STAMP + "</div>"
         open_tag, close_tag = '<div class="card is-draft">', "</div>"
     else:
         open_tag, close_tag = f'<a class="card" href="{root}inscenacie/{p["file"]}">', "</a>"
@@ -356,6 +357,10 @@ def initials(n): return "".join(w[0] for w in n.split() if w[0].isalpha())[:2]
 
 # ---------------- DOMOV ----------------
 vz = PLAYS[0]
+if poster_file(vz):
+    hero_art = f'<a class="hero-art has-poster" href="img/plagaty/{vz["id"]}.jpg" target="_blank" rel="noopener"><img src="img/plagaty/{vz["id"]}.jpg" alt="Plagát inscenácie {vz["title"]}" width="990" height="1400"></a>'
+else:
+    hero_art = f'''<div class="hero-art">{art('zaveji', True)}<span class="badge">Hrajú Roman Ostrožovič a Lenka Janoková</span>{STAMP.replace('class="stamp"', 'class="stamp big"')}</div>'''
 faces = "".join(f'<span style="background:{TONES[i%5][0]};color:{TONES[i%5][1]}" aria-hidden="true">{photo(m[0]) or initials(m[0])}</span>' for i, m in enumerate(MEMBERS[:11])) + '<span style="background:#1A1615;color:#F7F4EF" aria-hidden="true">+1</span>'
 home = f"""
 <section class="band hero" style="padding-top:clamp(24px,4vw,56px)">
@@ -367,7 +372,7 @@ home = f"""
       <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">85 min</span><span class="pill">vstupné 8 €</span></div>
       <div class="actions"><a class="btn" href="program.html">Termíny a vstupenky</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
     </div>
-    <div class="hero-art">{art('zaveji', True)}<span class="badge">Hrajú Roman Ostrožovič a Lenka Janoková</span>{STAMP.replace('class="stamp"', 'class="stamp big"')}</div>
+    {hero_art}
   </div>
 </section>
 
