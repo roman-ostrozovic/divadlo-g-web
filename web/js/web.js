@@ -22,7 +22,11 @@
   function tixHref(p) {
     if (p && p.vstupenky) return p.vstupenky;
     if (/^https?:/.test(V.online || "")) return V.online;
-    return ROOT + "kontakt.html#vstupenky";
+    return ROOT + "program.html";
+  }
+  // najbližší termín inscenácie s odkazom na online predaj
+  function nextTix(id) {
+    return upcoming.filter(function (x) { return x.vstupenky && (!id || x.inscenacia === id); })[0];
   }
   function playName(id) { var i = (D.inscenacie || {})[id]; return i ? i.nazov : id; }
   function playHref(id) { var i = (D.inscenacie || {})[id]; return i && i.stranka ? ROOT + i.stranka : ""; }
@@ -42,8 +46,9 @@
   }
   function miniHTML(p) {
     var d = parse(p.datum);
+    var tix = p.vstupenky ? '<br><a class="mini-tix" href="' + esc(p.vstupenky) + '"' + ext(p.vstupenky) + ">Vstupenky</a>" : "";
     return '<div class="mini-show"><b>' + d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() + "</b><span>" +
-      esc([DN[d.getDay()], p.cas, p.typ].filter(Boolean).join(" · ")) + "</span></div>";
+      esc([DN[d.getDay()], p.cas, p.typ].filter(Boolean).join(" · ")) + tix + "</span></div>";
   }
   var EMPTY = '<div class="empty">Ďalšie termíny pripravujeme. Sledujte náš <a href="https://www.facebook.com/divadlog" target="_blank" rel="noopener">Facebook</a>.</div>';
 
@@ -84,8 +89,16 @@
 
   // tlačidlá a údaje o vstupenkách
   document.querySelectorAll("[data-tix]").forEach(function (a) {
-    var h = tixHref(null); a.setAttribute("href", h);
+    var id = a.getAttribute("data-tix");
+    var h = id ? (nextTix(id) || {}).vstupenky || "" : "";
+    if (!h) h = a.getAttribute("data-tix-fallback") || tixHref(null);
+    a.setAttribute("href", h);
     if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  // odkaz na stránku predstavenia na webe MsKS
+  document.querySelectorAll("[data-msks]").forEach(function (a) {
+    var i = (D.inscenacie || {})[a.getAttribute("data-msks")];
+    if (i && i.msks) { a.setAttribute("href", i.msks); a.target = "_blank"; a.rel = "noopener"; a.hidden = false; }
   });
   document.querySelectorAll("[data-tix-field]").forEach(function (el) {
     var v = V[el.getAttribute("data-tix-field")];
