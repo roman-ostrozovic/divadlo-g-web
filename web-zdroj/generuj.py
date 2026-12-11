@@ -370,7 +370,7 @@ home = f"""
       <h1>V záveji</h1>
       <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patricka: excentrická susedka Judith si prišla požičať ... Snehová búrka začína opäť naberať na obrátkach ...</p>
       <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">85 min</span><span class="pill">vstupné 8 €</span></div>
-      <div class="actions"><a class="btn" data-tix="v-zaveji" data-tix-fallback="program.html" href="program.html">Kúpiť vstupenky</a><a class="btn ghost" data-msks="v-zaveji" href="#" hidden>Na webe MsKS</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
+      <div class="actions"><a class="btn" data-msks="v-zaveji" href="https://msks.trebisov.sk/klient-355/kino-117/stranka-2891/film-846664" target="_blank" rel="noopener">Kúpiť vstupenky</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
     </div>
     {hero_art}
   </div>
