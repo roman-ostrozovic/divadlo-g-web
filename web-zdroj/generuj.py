@@ -370,7 +370,7 @@ home = f"""
       <h1>V záveji</h1>
       <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patricka: excentrická susedka Judith si prišla požičať ... Snehová búrka začína opäť naberať na obrátkach ...</p>
       <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">85 min</span><span class="pill">vstupné 8 €</span></div>
-      <div class="actions"><a class="btn" href="program.html">Termíny a vstupenky</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
+      <div class="actions"><a class="btn" data-tix="v-zaveji" data-tix-fallback="program.html" href="program.html">Kúpiť vstupenky</a><a class="btn ghost" data-msks="v-zaveji" href="#" hidden>Na webe MsKS</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
     </div>
     {hero_art}
   </div>
@@ -451,7 +451,7 @@ prog = f"""
   <div class="wrap">
     <div class="row-head"><h2>Ako kúpiť vstupenky</h2></div>
     <div class="support" style="gap:20px">
-      <div style="background:#2A2321;color:var(--bg)"><span class="big" style="color:#FFB39F">Online</span><p>Predaj cez web MsKS Trebišov.</p><p data-tix-field="online">{TODO('odkaz na online predaj MsKS')}</p></div>
+      <div style="background:#2A2321;color:var(--bg)"><span class="big" style="color:#FFB39F">Online</span><p>Predaj cez systém MsKS Trebišov.</p><p data-tix-field="online">{TODO('odkaz na online predaj MsKS')}</p></div>
       <div style="background:#2A2321;color:var(--bg)"><span class="big" style="color:#FFB39F">Pokladňa</span><p>Pokladňa MsKS Trebišov.</p><p data-tix-field="pokladna">{TODO('otváracie hodiny pokladne')}</p><p data-tix-field="adresaPokladne">{TODO('adresa pokladne')}</p></div>
       <div style="background:#2A2321;color:var(--bg)"><span class="big" style="color:#FFB39F">Zájazdy</span><p>Na festivaloch a zájazdoch predáva vstupenky usporiadateľ. Odkaz uvedieme pri termíne.</p></div>
     </div>
@@ -514,7 +514,7 @@ for p in ALL_PLAYS:
     if arch:
         side = f'<div class="panel outline"><h2>ARCHÍV</h2><p>Táto inscenácia sa už nehrá. Premiéru mala {p["premiere"]}.</p><a class="btn ghost sm" href="../program.html" style="align-self:flex-start">Čo hráme teraz</a></div>'
     else:
-        side = f'<div class="panel outline"><h2>NAJBLIŽŠIE HRÁME</h2><div data-program="mini" data-inscenacia="{p["id"]}"></div><a class="btn" href="../program.html" style="align-self:flex-start">Program a vstupenky</a></div>'
+        side = f'<div class="panel outline"><h2>NAJBLIŽŠIE HRÁME</h2><div data-program="mini" data-inscenacia="{p["id"]}"></div><div class="actions" style="align-self:flex-start"><a class="btn ghost" data-msks="{p["id"]}" href="#" hidden>Predstavenie na webe MsKS</a><a class="btn ghost" href="../program.html">Program a vstupenky</a></div></div>'
     others_title = "Ďalšie z archívu" if arch else "Ďalšie inscenácie"
     poster_block = f'<a class="play-poster" href="../img/plagaty/{p["id"]}.jpg" target="_blank" rel="noopener"><img src="../img/plagaty/{p["id"]}.jpg" alt="Plagát inscenácie {p["title"]}"></a>' if poster_file(p) else ""
     body = f"""
