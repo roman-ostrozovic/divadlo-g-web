@@ -41,7 +41,7 @@ window.DIVADLO_G = {
   /* Názvy inscenácií pre program (meniť len pri novej inscenácii)
      msks: odkaz na stránku predstavenia na webe MsKS (nepovinné) */
   inscenacie: {
-    "v-zaveji": { nazov: "V záveji", stranka: "",   // stránka je zatiaľ návrh, preto bez odkazu
+    "v-zaveji": { nazov: "V záveji", stranka: "inscenacie/v-zaveji.html",
                   msks: "https://msks.trebisov.sk/klient-355/kino-117/stranka-2891/film-846664" },
     "obcan":    { nazov: "Občan prvotriednej kvality", stranka: "inscenacie/obcan-prvotriednej-kvality.html" },
     "hrobka":   { nazov: "Hrobka s výhľadom", stranka: "inscenacie/hrobka-s-vyhladom.html" },

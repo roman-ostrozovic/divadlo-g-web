@@ -30,13 +30,13 @@ TONES = [("#BF3418", "#FFFFFF"), ("#2F5D50", "#F4EEE6"), ("#E3B23C", "#1A1615"),
 PLAYS = [
   dict(id="v-zaveji", file="v-zaveji.html", title="V záveji", author="Peter Quilter", director="Tomáš Kříž",
        genre="Konverzačná komédia pre dvoch hercov", premiere="27. 12. 2026", year="2026", length="85 min",
-       color="#1F3A5F", fg="#FFFFFF", art="zaveji", status="pripravujeme", draft=True,
+       color="#1F3A5F", fg="#FFFFFF", art="zaveji", status="hráme",
        extra=[("Preklad", "Tomáš Kříž"), ("Scéna", "Tomáš Kříž, Peter Girman")],
        lead="Vonku zúri fujavica a vychádzať z domu je zakázané. Napriek tomu niekto vytrvalo búcha na dvere samotárskeho starého mládenca Patricka.",
        text=["Je to jeho excentrická a nespútaná susedka Judith, ktorá si súrne potrebuje požičať pár vajec. V jeho dome sa okamžite správa ako doma, a keďže ich snehová búrka oboch uväzní vnútri, dvaja úplne odlišní ľudia sú nútení stráviť spolu deň a noc plnú dlhých rozhovorov, pitia, tanca a nečakaných situácií.",
              "Konverzačnú komédiu britského dramatika Petera Quiltera v českej premiére uviedlo pražské Komorní divadlo Kalich ako komorný herecký koncert pre dvoch hercov v réžii Jakuba Nvotu."],
        cast=[("Patrick", "Roman Ostrožovič"), ("Judith", "Lenka Janoková")],
-       awards=[], gallery_note="Plagát a fotky zo skúšok dodá súbor. Fotky z inscenácie pribudnú po premiére."),
+       awards=[], gallery_note="", foto="Matúš Hatrák"),
   dict(id="obcan", file="obcan-prvotriednej-kvality.html", title="Občan prvotriednej kvality", author="Matej Balcar", director="Tomáš Kříž",
        genre="Konverzačná komédia · slovenská premiéra", premiere="8. 2. 2026", year="2026", length="100 min bez prestávky",
        color="#BF3418", fg="#FFFFFF", art="obcan", status="hráme",
@@ -346,9 +346,11 @@ def gallery_html(p, root):
     remote = REMOTE.get(p["id"], [])
     if files or remote:
         src = [f"{root}img/inscenacie/{p['id']}/{f}" for f in files] if files else remote
+        credit = f'<p class="muted small g-credit">Foto: {p["foto"]}</p>' if p.get("foto") else ""
         big = f'<div class="g-main"><img id="g-main" src="{src[0]}" alt="{p["title"]} – fotka z inscenácie" width="1600" height="1067" referrerpolicy="no-referrer"><p class="g-err">{TODO("fotky sa nepodarilo načítať zo starého webu, nahrať do img/inscenacie/" + p["id"] + "/")}</p></div>'
         th = "".join(f'<button type="button" class="g-th" data-src="{u}" aria-label="Fotka {i+1}"{" aria-pressed=true" if i == 0 else ""}><img src="{thumb(u, f)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>' for i, (u, f) in enumerate(zip(src, files or src))) if len(src) > 1 else ""
-        return f'<div class="gallery photos" data-gallery style="--n:{max(4, min(len(src), 6))}">{big}{th}</div>'
+        strip = f'<div class="g-strip"><div class="g-scroll"><div class="g-film">{th}</div></div></div>' if th else ""
+        return f'<div class="gallery photos" data-gallery>{big}{strip}</div>{credit}'
     if p["gallery_note"]:
         return f'<div class="gallery"><div class="ph big">{TODO("plagát / fotka")} {p["gallery_note"]}</div></div>'
     return '<div class="gallery"><div class="ph big">' + TODO("fotky z inscenácie (originály vo vysokom rozlíšení)") + '</div>' + "".join(f'<div class="ph">Foto {i}</div>' for i in range(1, 5)) + "</div>"
@@ -370,7 +372,7 @@ home = f"""
       <h1>V záveji</h1>
       <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patricka: excentrická susedka Judith si prišla požičať ... Snehová búrka začína opäť naberať na obrátkach ...</p>
       <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">85 min</span><span class="pill">vstupné 8 €</span></div>
-      <div class="actions"><a class="btn" data-msks="v-zaveji" href="https://msks.trebisov.sk/klient-355/kino-117/stranka-2891/film-846664" target="_blank" rel="noopener">Kúpiť vstupenky</a><span class="btn ghost is-disabled" aria-disabled="true" title="Pripravujeme">O inscenácii</span></div>
+      <div class="actions"><a class="btn" data-msks="v-zaveji" href="https://msks.trebisov.sk/klient-355/kino-117/stranka-2891/film-846664" target="_blank" rel="noopener">Kúpiť vstupenky</a><a class="btn ghost" href="inscenacie/v-zaveji.html">O inscenácii</a></div>
     </div>
     {hero_art}
   </div>
@@ -406,7 +408,7 @@ home = f"""
   <div class="wrap">
     <div class="row-head"><h2>Novinky</h2></div>
     <div class="news">
-      <article><p class="when">November 2026</p><h3>Pripravujeme novú hru V záveji</h3><p>Komorná komédia pre dvoch hercov. Patricka hrá Roman Ostrožovič, Judith Lenka Janoková. Premiéra je 27. decembra, repríza 3. januára.</p></article>
+      <article><p class="when">December 2026</p><h3>V záveji má po premiére</h3><p>Komorná komédia pre dvoch hercov. Patricka hrá Roman Ostrožovič, Judith Lenka Janoková. Pozrite si fotografie z premiéry, repríza je 3. januára.</p><a href="inscenacie/v-zaveji.html" style="font-weight:800">Fotografie a viac o inscenácii →</a></article>
       <article><p class="when">Jún 2026 · Liptovský Mikuláš</p><h3>Strieborné pásmo a cena za dramaturgiu</h3><p>Na 51. Belopotockého Mikulášovi sme boli medzi 13 najlepšími súbormi. Občan prvotriednej kvality získal strieborné pásmo a cenu za občiansky angažovanú dramaturgiu.</p><a href="historia.html" style="font-weight:800">Všetky ocenenia →</a></article>
       <article><p class="when">Apríl 2026 · Trebišov</p><h3>Zlaté pásmo z Divadelného Trebišova</h3><p>Na XXVIII. Divadelnom Trebišove sme získali zlaté pásmo s priamym postupom. Jakub Pilát dostal cenu za herecký výkon.</p><a href="inscenacie/obcan-prvotriednej-kvality.html" style="font-weight:800">O inscenácii →</a></article>
     </div>
