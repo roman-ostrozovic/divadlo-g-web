@@ -126,17 +126,86 @@
   var y = document.getElementById("rok"); if (y) y.textContent = new Date().getFullYear();
 })();
 
-/* fotogaléria: klik na náhľad ukáže veľkú fotku */
+/* fotogaléria: náhľady, šípky, počítadlo a zobrazenie na celú obrazovku.
+   Funguje pre ľubovoľný počet fotiek, ovládanie sa dopĺňa samo. */
 (function () {
+  function button(cls, label, text) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = cls; b.setAttribute("aria-label", label); b.textContent = text;
+    return b;
+  }
   document.querySelectorAll("[data-gallery]").forEach(function (g) {
-    var main = g.querySelector(".g-main img");
-    function fail() { main.parentNode.classList.add("err"); }
-    if (main) { main.addEventListener("error", fail); if (main.complete && !main.naturalWidth) fail(); main.addEventListener("load", function () { main.parentNode.classList.remove("err"); }); }
-    g.querySelectorAll(".g-th img").forEach(function (im) { im.addEventListener("error", function () { im.parentNode.hidden = true; }); });
-    g.addEventListener("click", function (e) {
-      var b = e.target.closest(".g-th"); if (!b || !main) return;
-      main.src = b.getAttribute("data-src");
-      g.querySelectorAll(".g-th").forEach(function (t) { t.setAttribute("aria-pressed", String(t === b)); });
+    var box = g.querySelector(".g-main"), main = box && box.querySelector("img");
+    if (!main) return;
+    function fail() { box.classList.add("err"); }
+    main.addEventListener("error", fail);
+    main.addEventListener("load", function () { box.classList.remove("err"); });
+    if (main.complete && !main.naturalWidth) fail();
+
+    var thumbs = Array.prototype.slice.call(g.querySelectorAll(".g-th"));
+    var urls = thumbs.length ? thumbs.map(function (t) { return t.getAttribute("data-src"); }) : [main.getAttribute("src")];
+    var alt = main.alt, now = 0, many = urls.length > 1;
+    thumbs.forEach(function (t) {
+      t.querySelector("img").addEventListener("error", function () { t.hidden = true; });
     });
+
+    /* okno na celú obrazovku */
+    var dlg = document.createElement("dialog"), big = document.createElement("img");
+    var canZoom = typeof dlg.showModal === "function";
+    dlg.className = "g-full"; dlg.setAttribute("aria-label", alt);
+    var close = button("g-close", "Zavrieť", "×");
+    dlg.appendChild(big); dlg.appendChild(close);
+
+    var counters = [];
+    function controls(parent) {
+      if (!many) return;
+      var prev = button("g-nav g-prev", "Predchádzajúca fotka", "‹"), next = button("g-nav g-next", "Ďalšia fotka", "›");
+      var c = document.createElement("span"); c.className = "g-count"; c.setAttribute("aria-live", "polite");
+      prev.addEventListener("click", function () { show(now - 1); });
+      next.addEventListener("click", function () { show(now + 1); });
+      parent.appendChild(prev); parent.appendChild(next); parent.appendChild(c); counters.push(c);
+    }
+    function show(i) {
+      now = (i + urls.length) % urls.length;
+      main.src = urls[now];
+      main.alt = many ? alt + " " + (now + 1) + " z " + urls.length : alt;
+      if (dlg.open) { big.src = urls[now]; big.alt = main.alt; }
+      thumbs.forEach(function (t, k) { t.setAttribute("aria-pressed", String(k === now)); });
+      counters.forEach(function (c) { c.textContent = (now + 1) + " / " + urls.length; });
+    }
+    function swipe(el) {
+      var x = null, y = 0;
+      el.addEventListener("touchstart", function (e) {
+        x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener("touchend", function (e) {
+        if (x === null || !many) return;
+        var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(now + (dx < 0 ? 1 : -1));
+      });
+    }
+
+    if (canZoom) {
+      var open = button("g-open", "Zobraziť fotku na celú obrazovku", "");
+      open.addEventListener("click", function () {
+        big.src = urls[now]; big.alt = main.alt;
+        dlg.showModal(); document.documentElement.classList.add("g-lock");
+      });
+      box.appendChild(open);
+      document.body.appendChild(dlg);
+      close.addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener("close", function () { document.documentElement.classList.remove("g-lock"); });
+      controls(dlg); swipe(dlg);
+    }
+    controls(box); swipe(box);
+    [g, dlg].forEach(function (el) {
+      el.addEventListener("keydown", function (e) {
+        if (!many || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+        e.preventDefault(); show(now + (e.key === "ArrowRight" ? 1 : -1));
+      });
+    });
+    thumbs.forEach(function (t, k) { t.addEventListener("click", function () { show(k); }); });
+    show(0);
   });
 })();
