@@ -32,10 +32,10 @@ PLAYS = [
        genre="Konverzačná komédia pre dvoch hercov", premiere="27. 12. 2026", year="2026", length="85 min",
        color="#1F3A5F", fg="#FFFFFF", art="zaveji", status="hráme",
        extra=[("Preklad", "Tomáš Kříž"), ("Scéna", "Tomáš Kříž, Peter Girman")],
-       lead="Vonku zúri fujavica a vychádzať z domu je zakázané. Napriek tomu niekto vytrvalo búcha na dvere samotárskeho starého mládenca Patricka.",
-       text=["Je to jeho excentrická a nespútaná susedka Judith, ktorá si súrne potrebuje požičať pár vajec. V jeho dome sa okamžite správa ako doma, a keďže ich snehová búrka oboch uväzní vnútri, dvaja úplne odlišní ľudia sú nútení stráviť spolu deň a noc plnú dlhých rozhovorov, pitia, tanca a nečakaných situácií.",
+       lead="Vonku zúri fujavica a vychádzať z domu je zakázané. Napriek tomu niekto vytrvalo búcha na dvere samotárskeho starého mládenca Patrika.",
+       text=["Je to jeho excentrická a nespútaná susedka Judit, ktorá si súrne potrebuje požičať pár vajec. V jeho dome sa okamžite správa ako doma, a keďže ich snehová búrka oboch uväzní vnútri, dvaja úplne odlišní ľudia sú nútení stráviť spolu deň a noc plnú dlhých rozhovorov, pitia, tanca a nečakaných situácií.",
              "Konverzačnú komédiu britského dramatika Petera Quiltera v českej premiére uviedlo pražské Komorní divadlo Kalich ako komorný herecký koncert pre dvoch hercov v réžii Jakuba Nvotu."],
-       cast=[("Patrick", "Roman Ostrožovič"), ("Judith", "Lenka Janoková")],
+       cast=[("Patrik", "Roman Ostrožovič"), ("Judit", "Lenka Janoková")],
        awards=[], gallery_note="", foto="Matúš Hatrák"),
   dict(id="obcan", file="obcan-prvotriednej-kvality.html", title="Občan prvotriednej kvality", author="Matej Balcar", director="Tomáš Kříž",
        genre="Konverzačná komédia · slovenská premiéra", premiere="8. 2. 2026", year="2026", length="100 min bez prestávky",
@@ -370,7 +370,7 @@ home = f"""
     <div>
       <p class="kicker">Nová inscenácia · premiéra 27. 12. 2026</p>
       <h1>V záveji</h1>
-      <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patricka: excentrická susedka Judith si prišla požičať ... Snehová búrka začína opäť naberať na obrátkach ...</p>
+      <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patrika: excentrická susedka Judit si prišla požičať ... Snehová búrka začína opäť naberať na obrátkach ...</p>
       <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">85 min</span><span class="pill">vstupné 8 €</span></div>
       <div class="actions"><a class="btn" data-msks="v-zaveji" href="https://msks.trebisov.sk/klient-355/kino-117/stranka-2891/film-846664" target="_blank" rel="noopener">Kúpiť vstupenky</a><a class="btn ghost" href="inscenacie/v-zaveji.html">O inscenácii</a></div>
     </div>
@@ -408,7 +408,7 @@ home = f"""
   <div class="wrap">
     <div class="row-head"><h2>Novinky</h2></div>
     <div class="news">
-      <article><p class="when">December 2026</p><h3>V záveji má po premiére</h3><p>Komorná komédia pre dvoch hercov. Patricka hrá Roman Ostrožovič, Judith Lenka Janoková. Pozrite si fotografie z premiéry, repríza je 3. januára.</p><a href="inscenacie/v-zaveji.html" style="font-weight:800">Fotografie a viac o inscenácii →</a></article>
+      <article><p class="when">December 2026</p><h3>V záveji má po premiére</h3><p>Komorná komédia pre dvoch hercov. Patrika hrá Roman Ostrožovič, Judit Lenka Janoková. Pozrite si fotografie z premiéry, repríza je 3. januára.</p><a href="inscenacie/v-zaveji.html" style="font-weight:800">Fotografie a viac o inscenácii →</a></article>
       <article><p class="when">Jún 2026 · Liptovský Mikuláš</p><h3>Strieborné pásmo a cena za dramaturgiu</h3><p>Na 51. Belopotockého Mikulášovi sme boli medzi 13 najlepšími súbormi. Občan prvotriednej kvality získal strieborné pásmo a cenu za občiansky angažovanú dramaturgiu.</p><a href="historia.html" style="font-weight:800">Všetky ocenenia →</a></article>
       <article><p class="when">Apríl 2026 · Trebišov</p><h3>Zlaté pásmo z Divadelného Trebišova</h3><p>Na XXVIII. Divadelnom Trebišove sme získali zlaté pásmo s priamym postupom. Jakub Pilát dostal cenu za herecký výkon.</p><a href="inscenacie/obcan-prvotriednej-kvality.html" style="font-weight:800">O inscenácii →</a></article>
     </div>
