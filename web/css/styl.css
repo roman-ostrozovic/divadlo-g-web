@@ -336,6 +336,7 @@ a.sh:hover{color:var(--red-t);text-decoration:underline}
 .g-full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0b0a;overflow:hidden}
 .g-full img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .g-close{top:14px;right:14px}
+.g-credit{margin-top:14px}
 .g-lock{overflow:hidden}
 @media (max-width:620px){.g-nav{width:40px;height:40px;margin-top:-20px;font-size:26px}.g-main .g-prev{left:8px}.g-main .g-next{right:8px}.g-main .g-count{right:8px;bottom:8px;font-size:12px;padding:2px 9px}}
 
