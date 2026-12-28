@@ -29,7 +29,7 @@ TONES = [("#BF3418", "#FFFFFF"), ("#2F5D50", "#F4EEE6"), ("#E3B23C", "#1A1615"),
 
 PLAYS = [
   dict(id="v-zaveji", file="v-zaveji.html", title="V záveji", author="Peter Quilter", director="Tomáš Kříž",
-       genre="Konverzačná komédia pre dvoch hercov", premiere="27. 12. 2026", year="2026", length="85 min",
+       genre="Konverzačná komédia pre dvoch hercov", premiere="27. 12. 2026", year="2026", length="95 min",
        color="#1F3A5F", fg="#FFFFFF", art="zaveji", status="hráme",
        extra=[("Preklad", "Tomáš Kříž"), ("Scéna", "Tomáš Kříž, Peter Girman")],
        lead="Vonku zúri fujavica a vychádzať z domu je zakázané. Napriek tomu niekto vytrvalo búcha na dvere samotárskeho starého mládenca Patrika.",
@@ -371,7 +371,7 @@ home = f"""
       <p class="kicker">Nová inscenácia · premiéra 27. 12. 2026</p>
       <h1>V záveji</h1>
       <p class="lead">Vonku zúri fujavica a von sa nesmie. Napriek tomu niekto búcha na dvere samotára Patrika: excentrická susedka Judit si prišla požičať ... Snehová búrka začína opäť naberať na obrátkach ...</p>
-      <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">85 min</span><span class="pill">vstupné 8 €</span></div>
+      <div class="pills"><span class="pill">Peter Quilter</span><span class="pill">preklad a réžia Tomáš Kříž</span><span class="pill">95 min</span><span class="pill">vstupné 8 €</span></div>
       <div class="actions"><a class="btn" data-msks="v-zaveji" href="https://msks.trebisov.sk/klient-355/kino-117/stranka-2891/film-846664" target="_blank" rel="noopener">Kúpiť vstupenky</a><a class="btn ghost" href="inscenacie/v-zaveji.html">O inscenácii</a></div>
     </div>
     {hero_art}
