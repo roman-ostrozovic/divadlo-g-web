@@ -337,11 +337,6 @@ def photo(n, root=""):
 REMOTE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fotky-zo-stareho-webu.json")
 REMOTE = json.load(open(REMOTE_FILE, encoding="utf-8")) if os.path.exists(REMOTE_FILE) else {}
 
-def gallery_cols(n):
-    """Počet stĺpcov náhľadov (4 až 6) tak, aby posledný riadok ostal čo najplnší."""
-    if n <= 6: return max(4, n)
-    return min((6, 5, 4), key=lambda c: -n % c)
-
 def gallery_html(p, root):
     def thumb(u, f):
         t = os.path.join(OUT, "img/inscenacie", p["id"], "nahlady", f)
@@ -354,7 +349,8 @@ def gallery_html(p, root):
         credit = f'<p class="muted small g-credit">Foto: {p["foto"]}</p>' if p.get("foto") else ""
         big = f'<div class="g-main"><img id="g-main" src="{src[0]}" alt="{p["title"]} – fotka z inscenácie" width="1600" height="1067" referrerpolicy="no-referrer"><p class="g-err">{TODO("fotky sa nepodarilo načítať zo starého webu, nahrať do img/inscenacie/" + p["id"] + "/")}</p></div>'
         th = "".join(f'<button type="button" class="g-th" data-src="{u}" aria-label="Fotka {i+1}"{" aria-pressed=true" if i == 0 else ""}><img src="{thumb(u, f)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>' for i, (u, f) in enumerate(zip(src, files or src))) if len(src) > 1 else ""
-        return f'<div class="gallery photos" data-gallery style="--n:{gallery_cols(len(src))}">{big}{th}</div>{credit}'
+        strip = f'<div class="g-strip"><div class="g-scroll"><div class="g-film">{th}</div></div></div>' if th else ""
+        return f'<div class="gallery photos" data-gallery>{big}{strip}</div>{credit}'
     if p["gallery_note"]:
         return f'<div class="gallery"><div class="ph big">{TODO("plagát / fotka")} {p["gallery_note"]}</div></div>'
     return '<div class="gallery"><div class="ph big">' + TODO("fotky z inscenácie (originály vo vysokom rozlíšení)") + '</div>' + "".join(f'<div class="ph">Foto {i}</div>' for i in range(1, 5)) + "</div>"

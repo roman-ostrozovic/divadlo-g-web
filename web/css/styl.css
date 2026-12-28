@@ -309,16 +309,28 @@ p{margin:0}
 .p-photo img{width:100%;height:100%;object-fit:cover}
 
 /* fotogaléria inscenácie */
-.gallery.photos{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}
+.gallery.photos{grid-template-columns:minmax(0,1fr)}
 .g-main{grid-column:1/-1;border-radius:var(--radius);overflow:hidden;background:#111;aspect-ratio:16/9}
 .g-main img{width:100%;height:100%;object-fit:contain}
-.g-th{border:0;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--sand)}
-.g-th img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
-.g-th:hover img{opacity:.8}
-.g-th[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+/* filmový pás s náhľadmi: jeden rad, posúva sa do strán */
+.g-strip{position:relative;border-radius:12px;overflow:hidden;background:#14100f}
+.g-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#8a7d75 #14100f;cursor:grab}
+.g-scroll.is-drag{cursor:grabbing;user-select:none}
+.g-scroll.is-drag .g-th{pointer-events:none}
+.g-film{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Crect x='6' width='12' height='10' rx='2.5' fill='%23F7F4EF'/%3E%3C/svg%3E");display:flex;justify-content:safe center;gap:8px;width:max-content;min-width:100%;padding:26px 8px;background:var(--hole) 0 8px/24px 10px repeat-x,var(--hole) 0 calc(100% - 8px)/24px 10px repeat-x}
+.g-th{flex:none;width:clamp(120px,15vw,186px);border:0;padding:0;border-radius:4px;overflow:hidden;aspect-ratio:3/2;cursor:pointer;background:#2A2321}
+.g-th img{width:100%;height:100%;object-fit:cover;transition:opacity .2s;opacity:.88;-webkit-user-drag:none}
+.g-th:hover img,.g-th[aria-pressed=true] img{opacity:1}
+.g-th[aria-pressed=true]{box-shadow:0 0 0 3px #FF6A4A}
+.g-th:focus-visible{outline-color:#fff;outline-offset:1px}
+.g-strip .g-nav{width:40px;height:40px;margin-top:-20px;font-size:26px;background:rgba(247,244,239,.94);color:var(--ink)}
+.g-strip .g-nav:hover{background:var(--red);color:#fff}
+.g-strip .g-prev{left:8px}
+.g-strip .g-next{right:8px}
+.g-strip .g-nav[hidden]{display:none}
+@media (hover:none){.g-strip .g-nav{display:none}}
 a.sh{color:var(--mute);text-decoration:none}
 a.sh:hover{color:var(--red-t);text-decoration:underline}
-@media (max-width:620px){.gallery.photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
 .g-main{position:relative}
 .g-err{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:24px;text-align:center;background:var(--sand)}
 .g-main.err .g-err{display:flex}

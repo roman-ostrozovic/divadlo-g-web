@@ -35,7 +35,7 @@ Doménu divadlog.sk potom stačí presmerovať z Google Sites na nový hosting (
 
 ## Fotky inscenácií
 
-Fotky dajte do priečinka `img/inscenacie/<názov>/` (napr. `img/inscenacie/kengura/01.jpg`, `02.jpg` …). Fotiek môže byť ľubovoľný počet (odporúčame 12 až 20), zoradia sa podľa názvu súboru. Prvá sa zobrazí veľká, pod ňou sú náhľady všetkých; medzi fotkami sa dá listovať šípkami a potiahnutím prsta a klik ich otvorí na celú obrazovku. Zmenšené náhľady (do 480 px) môžu byť v podpriečinku `nahlady/` s rovnakým názvom súboru. Názvy priečinkov: `v-zaveji`, `obcan`, `hrobka`, `adresa`, `kengura`, `divadelna-komedia`, `tak-sa-na-mna-prilepila`, `inferno`, `krutohlavci`, `caj-u-pana-senatora`, `pohreb`. Stránky potom pregenerujte príkazom `python3 generuj.py <cesta k web>` z priečinka `web-zdroj`.
+Fotky dajte do priečinka `img/inscenacie/<názov>/` (napr. `img/inscenacie/kengura/01.jpg`, `02.jpg` …). Fotiek môže byť ľubovoľný počet (odporúčame 12 až 20), zoradia sa podľa názvu súboru. Prvá sa zobrazí veľká, pod ňou je posuvný filmový pás s náhľadmi všetkých; medzi fotkami sa dá listovať šípkami a potiahnutím prsta a klik ich otvorí na celú obrazovku. Zmenšené náhľady (do 480 px) môžu byť v podpriečinku `nahlady/` s rovnakým názvom súboru. Názvy priečinkov: `v-zaveji`, `obcan`, `hrobka`, `adresa`, `kengura`, `divadelna-komedia`, `tak-sa-na-mna-prilepila`, `inferno`, `krutohlavci`, `caj-u-pana-senatora`, `pohreb`. Stránky potom pregenerujte príkazom `python3 generuj.py <cesta k web>` z priečinka `web-zdroj`.
 
 ## Plagáty
 

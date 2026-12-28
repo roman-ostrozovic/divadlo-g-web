@@ -126,7 +126,7 @@
   var y = document.getElementById("rok"); if (y) y.textContent = new Date().getFullYear();
 })();
 
-/* fotogaléria: náhľady, šípky, počítadlo a zobrazenie na celú obrazovku.
+/* fotogaléria: filmový pás s náhľadmi, šípky, počítadlo a zobrazenie na celú obrazovku.
    Funguje pre ľubovoľný počet fotiek, ovládanie sa dopĺňa samo. */
 (function () {
   function button(cls, label, text) {
@@ -156,6 +156,40 @@
     var close = button("g-close", "Zavrieť", "×");
     dlg.appendChild(big); dlg.appendChild(close);
 
+    /* filmový pás: posun prstom, ťahaním myšou alebo šípkami na okrajoch */
+    var film = g.querySelector(".g-scroll");
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+    function slide(x) { film.scrollTo({ left: x, behavior: calm ? "auto" : "smooth" }); }
+    if (film) {
+      var back = button("g-nav g-prev", "Posunúť pás doľava", "‹"), fwd = button("g-nav g-next", "Posunúť pás doprava", "›");
+      var edges = function () {
+        back.hidden = film.scrollLeft < 4;
+        fwd.hidden = film.scrollLeft > film.scrollWidth - film.clientWidth - 4;
+      };
+      back.addEventListener("click", function () { slide(film.scrollLeft - film.clientWidth * .8); });
+      fwd.addEventListener("click", function () { slide(film.scrollLeft + film.clientWidth * .8); });
+      film.parentNode.appendChild(back); film.parentNode.appendChild(fwd);
+      film.addEventListener("scroll", edges, { passive: true });
+      window.addEventListener("resize", edges); edges();
+
+      var from = null, start = 0, dragged = false;
+      film.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      film.addEventListener("mousedown", function (e) {
+        dragged = false;
+        if (e.button === 0) { from = e.clientX; start = film.scrollLeft; }
+      });
+      window.addEventListener("mousemove", function (e) {
+        if (from === null) return;
+        if (!dragged && Math.abs(e.clientX - from) > 5) { dragged = true; film.classList.add("is-drag"); }
+        if (dragged) film.scrollLeft = start - (e.clientX - from);
+      });
+      window.addEventListener("mouseup", function () { from = null; film.classList.remove("is-drag"); });
+      /* po ťahaní sa nemá vybrať fotka, na ktorej sa myš pustila */
+      film.addEventListener("click", function (e) {
+        if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+      }, true);
+    }
+
     var counters = [];
     function controls(parent) {
       if (!many) return;
@@ -171,6 +205,10 @@
       main.alt = many ? alt + " " + (now + 1) + " z " + urls.length : alt;
       if (dlg.open) { big.src = urls[now]; big.alt = main.alt; }
       thumbs.forEach(function (t, k) { t.setAttribute("aria-pressed", String(k === now)); });
+      if (film) {
+        var t = thumbs[now].getBoundingClientRect(), f = film.getBoundingClientRect();
+        slide(film.scrollLeft + t.left - f.left - (f.width - t.width) / 2);
+      }
       counters.forEach(function (c) { c.textContent = (now + 1) + " / " + urls.length; });
     }
     function swipe(el) {
